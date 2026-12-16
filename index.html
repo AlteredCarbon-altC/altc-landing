@@ -1,389 +1,487 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN" data-type="software">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alt C · the shared floor plan for architecture studios · Altered Carbon</title>
-<meta name="description" content="Alt C is a shared floor plan for small architecture and interior studios. Move a wall and it redraws the plan, sections and elevations, and tells you which teams need to check the change.">
+<title>Alt C · the shared floor plan for architecture studios</title>
+<meta name="description" content="Alt C is the shared floor plan for architecture studios. Change a room and it redraws every drawing and tells each team what to check.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <link rel="canonical" href="https://alteredcarbon.in/">
 <link rel="icon" href="assets/logo/favicon-alt-c.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F4F4F1">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Alt C · one wall moves, every team hears about it">
-<meta property="og:description" content="A shared floor plan for architecture studios: move a wall, and Alt C redraws every drawing and tells you who has to act.">
+<meta property="og:title" content="Alt C · one wall moves, every team knows">
+<meta property="og:description" content="The shared floor plan for architecture studios. Change a room and Alt C redraws every drawing and tells each team what to check.">
 <meta property="og:url" content="https://alteredcarbon.in/">
 <meta property="og:image" content="https://alteredcarbon.in/assets/shots/copilot.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Snow & Ink tokens · Altered Carbon Design System (same as the studio website) */
+/* Snow & Ink · Altered Carbon Design System: the same tokens and type as the studio site,
+   the pitch deck and the Alt C app. */
 :root {
   --snow: #F4F4F1; --snow-2: #ECECE8; --snow-3: #DAD9D4; --snow-deep: #C8C7C2;
-  --ink: #1A1816; --ink-2: #2A2722; --ink-3: #3A362F;
-  --graphite: #4A463E; --graphite-2: #6B665B;
-  --signal: #1E3F9B; --signal-deep: #15307A; --signal-light: #6E8FE0;
-  --rust: #C5572B; --ok: #5A7B4C;
+  --ink: #161412; --ink-2: #22201C; --ink-3: #2E2B26; --ink-line: #38342E;
+  --graphite: #4A463E; --graphite-2: #6B665B; --on-ink: #EDEAE2; --on-ink-2: #B8B3A7; --on-ink-3: #8A8579;
+  --signal: #2A4FD0; --signal-deep: #1E3F9B; --signal-light: #8EA8FF;
+  --rust: #C5572B; --mango: #F2A93B; --ok: #5A9B5C;
   --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --wrap: 1240px; --gutter: 40px; --nav: 60px;
+  --wrap: 1200px; --gutter: 40px; --nav: 64px; --r: 6px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--nav); }
-body { font-family: var(--font-sans); background: var(--snow); color: var(--ink); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { font-family: var(--font-sans); background: var(--snow); color: var(--ink); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 ::selection { background: var(--signal); color: var(--snow); }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
-.skip { position: absolute; left: 16px; top: -60px; z-index: 200; background: var(--ink); color: var(--snow); padding: 10px 14px; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 300; background: var(--ink); color: var(--snow); padding: 10px 14px; text-decoration: none; }
 .skip:focus { top: 12px; }
 .wrap { width: 100%; max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
-.label { font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--graphite-2); }
-.label--signal { color: var(--signal); }
-h1, h2, h3 { font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; }
-h2 { font-size: clamp(34px, 4.2vw, 56px); max-width: 20ch; }
-h3 { font-size: 22px; letter-spacing: -0.015em; line-height: 1.2; }
-p { max-width: 60ch; }
-.muted { color: var(--graphite); }
+.eyebrow { font: 500 12px/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--signal); }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; }
+h2 { font-size: clamp(36px, 4.4vw, 60px); }
+h2 em, h1 em { font-style: italic; font-weight: 300; color: var(--signal); }
+h3 { font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; }
+.lead { font-size: 19px; color: var(--graphite); max-width: 46ch; }
 
-/* buttons: ink wipe on hover, press on click */
-.btn { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid var(--signal); border-radius: 4px; font: 500 15px var(--font-sans); text-decoration: none; color: var(--signal); background: transparent; cursor: pointer; transition: color 260ms var(--ease), transform 120ms var(--ease); }
-.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--signal); transform: translateX(-101%); transition: transform 320ms var(--ease); }
-.btn:hover { color: var(--snow); }
+/* buttons: the site's ink wipe, a step on hover, a press on click */
+.btn { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border: 1px solid var(--signal); border-radius: var(--r); font: 500 16px var(--font-sans); text-decoration: none; color: var(--signal); transition: color 260ms var(--ease), transform 160ms var(--ease); }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--signal); transform: translateX(-101%); transition: transform 340ms var(--ease); }
+.btn:hover { color: var(--snow); transform: translateY(-1px); }
 .btn:hover::before { transform: none; }
-.btn:active { transform: translateY(1px) scale(0.99); }
+.btn:active { transform: translateY(1px) scale(.99); }
 .btn--solid { background: var(--signal); color: var(--snow); }
 .btn--solid::before { background: var(--ink); }
-.btn--ghost { border-color: var(--snow-deep); color: var(--ink); }
+.btn--ghost { border-color: var(--snow-deep); color: var(--ink); background: rgba(244,244,241,.7); }
 .btn--ghost::before { background: var(--ink); }
 .btn .arw { transition: transform 260ms var(--ease); }
 .btn:hover .arw { transform: translateX(4px); }
-.link { color: var(--signal); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 260ms var(--ease); }
-.link:hover { background-size: 100% 1px; }
 
 /* nav */
-.nav { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--nav); background: rgba(244,244,241,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--snow-3); }
-.nav .wrap { height: 100%; display: flex; align-items: center; gap: 36px; }
-.brand { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
-.brand b { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+.nav { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--nav); transition: background 300ms var(--ease), border-color 300ms var(--ease); border-bottom: 1px solid transparent; }
+.nav.is-scrolled { background: rgba(244,244,241,.88); backdrop-filter: blur(16px); border-color: var(--snow-3); }
+.nav .wrap { height: 100%; display: flex; align-items: center; gap: 40px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand .mark { display: grid; grid-template-columns: repeat(4, 5px); gap: 2px; }
+.brand .mark i { width: 5px; height: 5px; border: 1px solid var(--ink); opacity: .45; }
+.brand .mark i.on { background: var(--signal); border-color: var(--signal); opacity: 1; }
+.brand b { font-size: 21px; font-weight: 600; letter-spacing: -0.03em; }
 .brand b em { font-style: italic; font-weight: 300; color: var(--signal); }
-.brand span { font: 500 11px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--graphite-2); }
-.nav__links { display: flex; gap: 28px; margin-left: auto; }
-.nav__links a { font-size: 15px; text-decoration: none; color: var(--graphite); padding: 6px 0; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 1px no-repeat; transition: color 200ms var(--ease), background-size 260ms var(--ease); }
+.nav__links { display: flex; gap: 30px; margin-left: auto; }
+.nav__links a { font-size: 15px; text-decoration: none; color: var(--graphite); background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 1px no-repeat; padding: 4px 0; transition: color 200ms var(--ease), background-size 260ms var(--ease); }
 .nav__links a:hover { color: var(--ink); background-size: 100% 1px; }
 .nav .btn { min-height: 40px; padding: 0 16px; font-size: 14px; }
 
-/* sections: one idea per screen */
-main > section { position: relative; padding: 112px 0; border-top: 1px solid var(--snow-3); }
-.sec-head { display: grid; gap: 18px; margin-bottom: 56px; }
-.sec-head p { font-size: 19px; color: var(--graphite); }
+main > section { position: relative; }
 
-/* hero */
-.hero { min-height: 100svh; padding: calc(var(--nav) + 64px) 0 72px; border-top: 0 !important; display: flex; align-items: center;
-  background-image: linear-gradient(to right, rgba(26,24,22,.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(26,24,22,.045) 1px, transparent 1px); background-size: 48px 48px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
-.hero h1 { font-size: clamp(40px, 4.4vw, 64px); max-width: 13ch; }
-.hero h1 em { font-style: italic; font-weight: 300; color: var(--signal); }
-.hero__sub { margin-top: 24px; font-size: 19px; color: var(--graphite); max-width: 44ch; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.hero__fact { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.hero__fact span::before { content: '■'; font-size: 8px; margin-right: 8px; vertical-align: 2px; color: var(--signal); }
-.frame { position: relative; border: 1px solid var(--ink); background: var(--ink); box-shadow: 14px 14px 0 rgba(26,24,22,.12); overflow: hidden; }
-.frame img { width: 100%; height: auto; }
-.frame__bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; background: var(--ink-2); }
-.frame__bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
-.frame__bar span { margin-left: 10px; font: 400 11px var(--font-mono); color: #9C978B; letter-spacing: .04em; }
-[data-enter] { animation: enter 900ms var(--ease) both; }
-[data-enter="2"] { animation-delay: 120ms; }
-@keyframes enter { from { opacity: 0; transform: translateY(18px); } }
+/* ── hero ───────────────────────────────────────────────────────────── */
+.hero { padding-top: calc(var(--nav) + 72px); overflow: hidden;
+  background:
+    radial-gradient(1100px 520px at 50% 108%, rgba(42,79,208,.16), transparent 70%),
+    linear-gradient(to right, rgba(22,20,18,.05) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgba(22,20,18,.05) 1px, transparent 1px) 0 0 / 48px 48px,
+    var(--snow); }
+.hero__copy { text-align: center; display: grid; justify-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border: 1px solid var(--snow-3); border-radius: 999px; background: var(--snow); font: 500 12px var(--font-mono); letter-spacing: .06em; text-decoration: none; color: var(--graphite); transition: border-color 220ms var(--ease), transform 220ms var(--ease); }
+.pill:hover { border-color: var(--ink); transform: translateY(-1px); }
+.pill .live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(90,155,92,.18); }
+.hero h1 { margin-top: 28px; font-size: clamp(52px, 7.4vw, 108px); letter-spacing: -0.045em; line-height: .98; }
+.hero .lead { margin-top: 26px; text-align: center; font-size: 20px; max-width: 40ch; }
+.hero__actions { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.hero__stage { margin-top: 64px; position: relative; }
+[data-enter] { animation: enter 1s var(--ease) both; }
+[data-enter="2"] { animation-delay: 140ms; }
+[data-enter="3"] { animation-delay: 300ms; }
+@keyframes enter { from { opacity: 0; transform: translateY(22px); } }
+
+/* the live app window: a working replica of the editor replaying one change */
+.app { position: relative; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--ink); border: 1px solid var(--ink-line); border-bottom: 0; box-shadow: 0 40px 90px -30px rgba(22,20,18,.45), 0 12px 30px -12px rgba(22,20,18,.25); }
+.app__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--ink-line); font: 400 11px var(--font-mono); color: var(--on-ink-3); letter-spacing: .04em; }
+.app__dots { display: flex; gap: 6px; }
+.app__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-3); }
+.app__title { color: var(--on-ink-2); font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; }
+.app__status { justify-self: end; display: flex; gap: 10px; align-items: center; }
+.app__status .on { color: #7FCB86; border: 1px solid rgba(127,203,134,.35); padding: 2px 7px; border-radius: 3px; }
+.app__body { display: grid; grid-template-columns: 180px minmax(0, 1fr) 300px; height: clamp(380px, 42vw, 560px); }
+.app__side { border-right: 1px solid var(--ink-line); padding: 14px 0; display: grid; align-content: start; gap: 2px; font-size: 13px; color: var(--on-ink-3); }
+.app__side span { padding: 8px 16px; display: flex; gap: 10px; align-items: center; }
+.app__side span::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .5; }
+.app__side span.on { color: var(--on-ink); background: rgba(42,79,208,.22); box-shadow: inset 2px 0 0 var(--signal-light); }
+.app__canvas { position: relative; background: #EFEDE4; overflow: hidden;
+  background-image: linear-gradient(to right, rgba(42,79,208,.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(42,79,208,.10) 1px, transparent 1px); background-size: 22px 22px; }
+.app__canvas svg { position: absolute; left: 8%; top: 7%; width: 84%; height: 74%; }
+.plan .room { fill: rgba(42,79,208,.06); }
+.plan .room.sel { fill: rgba(42,79,208,.16); }
+.plan .wall { stroke: #1E1E1E; stroke-linecap: square; }
+.plan .moving { stroke: var(--signal); }
+.plan text { font: 500 .26px var(--font-mono); fill: #1E1E1E; opacity: .62; text-anchor: middle; letter-spacing: .02px; }
+.plan .area { font-size: .24px; }
+.toast { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 12px); opacity: 0; background: var(--ink); color: var(--on-ink); border-left: 3px solid var(--mango); padding: 9px 14px; font-size: 13px; white-space: nowrap; transition: opacity 360ms var(--ease), transform 360ms var(--ease); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+.toast b { display: block; font-weight: 600; }
+.toast span { color: var(--on-ink-2); }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.app__panel { border-left: 1px solid var(--ink-line); display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
+.app__tabs { display: flex; border-bottom: 1px solid var(--ink-line); font-size: 13px; color: var(--on-ink-3); }
+.app__tabs span { padding: 12px 14px; }
+.app__tabs span.on { color: var(--on-ink); box-shadow: inset 0 -2px 0 var(--signal-light); }
+.chat { padding: 14px; display: grid; align-content: start; gap: 10px; overflow: hidden; font-size: 12.5px; line-height: 1.45; }
+.bubble { justify-self: end; background: var(--signal); color: var(--snow); padding: 8px 12px; border-radius: 10px; max-width: 90%; }
+.report { border-left: 2px solid var(--signal-light); padding-left: 10px; display: grid; gap: 5px; color: var(--on-ink-2); }
+.report .tool { font: 500 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--signal-light); }
+.team { display: flex; align-items: center; gap: 8px; color: var(--on-ink); }
+.team i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--on-ink-3); display: grid; place-items: center; font-style: normal; font-size: 10px; color: transparent; transition: background 240ms var(--ease), color 240ms var(--ease); }
+.team.is-on i { background: #7FCB86; border-color: #7FCB86; color: var(--ink); }
+.team em { font-style: normal; color: var(--on-ink-3); margin-left: auto; font-size: 11px; }
+[data-step] { opacity: 0; transform: translateY(6px); transition: opacity 320ms var(--ease), transform 320ms var(--ease); }
+[data-step].is-on { opacity: 1; transform: none; }
+.app__input { margin: 12px; border: 1px solid var(--ink-line); border-radius: 4px; padding: 10px 12px; font-size: 12px; color: var(--on-ink-3); }
+.replay { position: absolute; left: 14px; bottom: 14px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(22,20,18,.82); color: var(--on-ink); font-size: 12px; backdrop-filter: blur(6px); transition: background 200ms var(--ease); }
+.replay:hover { background: var(--ink); }
+
+/* ── sections ───────────────────────────────────────────────────────── */
+.sec { padding: 140px 0; }
+.sec__head { display: grid; gap: 18px; margin-bottom: 64px; max-width: 760px; }
 
 /* problem */
-.problem .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: start; }
-.problem .story { display: grid; gap: 20px; font-size: 18px; color: var(--graphite); }
-.versions { border-top: 1px solid var(--ink); }
-.versions__head { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--snow-3); }
-.vrow { display: grid; grid-template-columns: 1fr auto 48px; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--snow-3); font-size: 18px; }
-.vrow .sq { display: flex; gap: 5px; }
-.vrow .sq i { width: 20px; height: 20px; border: 1px solid var(--signal); }
-.vrow .sq i.on { background: var(--signal); }
-.vrow b { font: 500 18px var(--font-mono); text-align: right; }
-.vrow.is-late { background: var(--rust); color: var(--snow); margin: 0 -14px; padding: 14px; border-color: transparent; }
-.vrow.is-late .sq i { border-color: var(--snow); }
-.vrow.is-late .sq i.on { background: var(--ink); border-color: var(--ink); }
-.stat { margin-top: 40px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
-.stat strong { font-size: 64px; font-weight: 500; letter-spacing: -0.04em; color: var(--signal); line-height: 1; }
-.stat small { display: block; margin-top: 6px; font: 400 12px var(--font-mono); color: var(--graphite-2); }
+.problem .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 88px; align-items: center; }
+.problem .sec__head { margin-bottom: 0; }
+.stat { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--snow-3); display: flex; gap: 22px; align-items: baseline; }
+.stat strong { font-size: 72px; font-weight: 500; letter-spacing: -0.05em; line-height: .9; color: var(--signal); }
+.stat p { font-size: 16px; color: var(--graphite); max-width: 30ch; }
+.stat small { display: block; margin-top: 8px; font: 400 11px var(--font-mono); color: var(--graphite-2); letter-spacing: .02em; }
+.board { background: var(--snow); border: 1px solid var(--snow-3); border-radius: 10px; padding: 8px 28px 16px; box-shadow: 0 30px 60px -36px rgba(22,20,18,.35); }
+.board__head { display: flex; justify-content: space-between; padding: 18px 0 14px; font: 500 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--graphite-2); border-bottom: 1px solid var(--ink); }
+.vrow { display: grid; grid-template-columns: 1fr auto 44px; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--snow-3); font-size: 18px; }
+.vrow:last-child { border-bottom: 0; }
+.sq { display: flex; gap: 6px; }
+.sq i { width: 22px; height: 22px; border: 1px solid var(--signal); border-radius: 3px; }
+.sq i.on { background: var(--signal); }
+.vrow b { font: 500 17px var(--font-mono); text-align: right; }
+.vrow.late { margin: 8px -16px 0; padding: 16px; border-radius: 6px; background: var(--rust); color: var(--snow); border: 0; }
+.vrow.late .sq i { border-color: rgba(244,244,241,.8); }
+.vrow.late .sq i.on { background: var(--ink); border-color: var(--ink); }
 
-/* how it works */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.step { display: grid; gap: 16px; align-content: start; }
-.step .shot { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--ink); background: var(--ink); }
-.step .shot img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 30%); transition: transform 500ms var(--ease); }
-.step:hover .shot img { transform: scale(1.025); }
-.step .shot--panel { display: grid; place-items: start center; }
-.step .shot--panel img { width: 62%; height: auto; object-fit: contain; }
-.step .no { font: 500 13px var(--font-mono); color: var(--signal); letter-spacing: .1em; }
-.step p { color: var(--graphite); }
+/* how it works: tabs swap the screen */
+.how { background: var(--ink); color: var(--on-ink); }
+.how h2 em { color: var(--signal-light); }
+.how .eyebrow { color: var(--signal-light); }
+.how__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: center; }
+.tabs { display: grid; gap: 8px; }
+.tab { text-align: left; padding: 22px 22px 22px 24px; border-radius: 8px; border: 1px solid transparent; display: grid; gap: 6px; transition: background 220ms var(--ease), border-color 220ms var(--ease); }
+.tab:hover { background: rgba(255,255,255,.03); border-color: var(--ink-line); }
+.tab[aria-selected="true"] { background: var(--ink-2); border-color: var(--ink-line); box-shadow: inset 3px 0 0 var(--signal-light); }
+.tab .no { font: 500 12px var(--font-mono); color: var(--signal-light); letter-spacing: .1em; }
+.tab b { font-size: 21px; font-weight: 500; letter-spacing: -0.02em; }
+.tab span:last-child { color: var(--on-ink-3); font-size: 15px; }
+.tab[aria-selected="true"] span:last-child { color: var(--on-ink-2); }
+.screen { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--ink-line); background: var(--ink-2); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); opacity: 0; transform: scale(1.015); transition: opacity 500ms var(--ease), transform 700ms var(--ease); }
+.screen img.is-on { opacity: 1; transform: none; }
 
-/* prototype grid */
-.proto { background: var(--snow-2); }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.card { display: grid; grid-template-rows: auto 1fr; background: var(--snow); border: 1px solid var(--snow-3); text-decoration: none; color: var(--ink); transition: transform 260ms var(--ease), border-color 260ms var(--ease); }
-a.card:hover { transform: translateY(-2px); border-color: var(--ink); }
-.card .shot { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--snow-3); }
-.card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); transition: transform 500ms var(--ease); }
-a.card:hover .shot img { transform: scale(1.025); }
-.card .body { padding: 20px 22px 24px; display: grid; gap: 8px; align-content: start; }
-.card .body p { font-size: 15px; color: var(--graphite); }
-.card--ink { background: var(--ink); color: var(--snow); border-color: var(--ink); grid-template-rows: 1fr; }
-.card--ink .body { padding: 28px; align-content: space-between; gap: 24px; }
-.card--ink .body p { color: #CFCABF; }
-.providers { display: flex; flex-wrap: wrap; gap: 8px; }
-.providers span { font: 400 12px var(--font-mono); border: 1px solid #4A463E; padding: 5px 9px; border-radius: 4px; color: #DDD8CC; }
-.proto__cta { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+/* product grid */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tile { position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: 12px; overflow: hidden; background: var(--snow); border: 1px solid var(--snow-3); text-decoration: none; color: var(--ink); transition: transform 260ms var(--ease), border-color 260ms var(--ease), box-shadow 260ms var(--ease); }
+a.tile:hover { transform: translateY(-2px); border-color: var(--ink); box-shadow: 0 24px 48px -28px rgba(22,20,18,.4); }
+.tile--wide { grid-column: span 2; }
+.tile__text { padding: 24px 26px 0; display: grid; gap: 6px; }
+.tile__text p { color: var(--graphite); font-size: 15.5px; }
+.tile__shot { margin: 22px 0 0 26px; border-radius: 8px 0 0 0; border: 1px solid var(--snow-3); border-right: 0; border-bottom: 0; overflow: hidden; aspect-ratio: 16 / 9; background: var(--ink); align-self: end; }
+.tile--wide .tile__shot { aspect-ratio: 21 / 9; }
+.tile:not(.tile--wide):not(.tile--ink) .tile__shot { aspect-ratio: auto; min-height: 220px; height: calc(100% - 22px); }
+.tile__shot img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 0% 0%); transition: transform 600ms var(--ease); }
+a.tile:hover .tile__shot img { transform: scale(1.025); }
+.tile .go { position: absolute; top: 22px; right: 22px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--snow-3); display: grid; place-items: center; font-size: 14px; color: var(--graphite); transition: background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease); }
+a.tile:hover .go { background: var(--signal); border-color: var(--signal); color: var(--snow); }
+.tile--ink { background: var(--ink); border-color: var(--ink); color: var(--on-ink); grid-template-rows: auto 1fr auto; }
+.tile--ink .tile__text p { color: var(--on-ink-2); }
+.prompt { margin: 22px 26px 0; border: 1px solid var(--ink-line); border-radius: 8px; padding: 14px; font: 400 14px var(--font-mono); color: var(--on-ink); min-height: 74px; }
+.prompt .caret { display: inline-block; width: 8px; height: 16px; vertical-align: -3px; background: var(--signal-light); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.prompt small { display: block; margin-top: 8px; font: 500 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--signal-light); min-height: 14px; }
+.logos { display: flex; gap: 8px; padding: 20px 26px 24px; align-items: center; flex-wrap: wrap; }
+.logos span { width: 44px; height: 44px; border-radius: 8px; background: var(--snow); display: grid; place-items: center; }
+.logos span.wide { width: 74px; }
+.logos img { width: 24px; height: auto; max-height: 24px; }
+.logos span.wide img { width: 52px; }
+.checks { list-style: none; margin: 22px 26px 26px; border: 1px solid var(--snow-3); border-radius: 8px; overflow: hidden; align-self: end; }
+.checks li { display: flex; align-items: center; gap: 10px; padding: 11px 14px; font-size: 14px; border-bottom: 1px solid var(--snow-3); }
+.checks li:last-child { border-bottom: 0; }
+.checks span { width: 18px; height: 18px; border-radius: 4px; display: grid; place-items: center; font-size: 11px; background: rgba(90,155,92,.16); color: #3E7A40; flex: none; }
+.checks em { margin-left: auto; font: 400 11px var(--font-mono); color: var(--graphite-2); font-style: normal; }
+.checks .bad { background: rgba(197,87,43,.07); color: var(--rust); }
+.checks .bad span { background: var(--rust); color: var(--snow); }
+.logos small { margin-left: 6px; font-size: 13px; color: var(--on-ink-3); }
 
-/* status */
-.status .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; }
-.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-.lists ul { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--ink); }
-.lists li { padding: 13px 0; border-bottom: 1px solid var(--snow-3); font-size: 16px; display: flex; gap: 12px; }
-.lists li::before { content: '✓'; color: var(--ok); font-weight: 600; }
-.lists .next li::before { content: '→'; color: var(--signal); }
-.lists h3 { font-size: 17px; margin-bottom: 12px; }
-.plan-line { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
-.plan-line div { padding: 18px 18px 0 0; display: grid; gap: 6px; }
-.plan-line b { font-weight: 500; font-size: 17px; }
-.plan-line span { font-size: 15px; color: var(--graphite); }
+/* close */
+.close { background: var(--ink); color: var(--on-ink); padding: 160px 0 0; overflow: hidden;
+  background-image: linear-gradient(to right, rgba(237,234,226,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(237,234,226,.05) 1px, transparent 1px); background-size: 48px 48px; }
+.close h2 { font-size: clamp(48px, 7vw, 104px); letter-spacing: -0.045em; line-height: .98; max-width: 12ch; }
+.close h2 em { color: var(--signal-light); }
+.close__row { margin-top: 48px; display: flex; gap: 12px; flex-wrap: wrap; }
+.close .btn { border-color: var(--signal-light); color: var(--on-ink); }
+.close .btn::before { background: var(--signal-light); }
+.close .btn:hover { color: var(--ink); }
+.close .btn--solid { background: var(--signal-light); color: var(--ink); }
+.close .btn--solid::before { background: var(--on-ink); }
+.facts { margin-top: 120px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink-line); }
+.facts div { padding: 28px 24px 40px 0; display: grid; gap: 6px; }
+.facts div + div { padding-left: 24px; border-left: 1px solid var(--ink-line); }
+.facts span { font: 500 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--on-ink-3); }
+.facts b { font-weight: 500; font-size: 19px; letter-spacing: -0.01em; }
+footer { background: var(--ink); color: var(--on-ink-3); font-size: 13px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; padding-top: 26px; padding-bottom: 34px; border-top: 1px solid var(--ink-line); }
+footer a { color: var(--on-ink-2); text-decoration: none; }
+footer a:hover { color: var(--on-ink); }
 
-/* founder + pilot */
-.team { background: var(--ink); color: var(--snow); border-top: 0 !important; }
-.team .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: end; }
-.team h2 em { font-style: italic; font-weight: 300; color: var(--signal-light); }
-.team p { color: #BDB8AC; font-size: 18px; margin-top: 20px; }
-.team .label { color: #9C978B; }
-.pilot { border: 1px solid #4A463E; padding: 32px; display: grid; gap: 18px; }
-.pilot h3 { color: var(--snow); }
-.team .btn { border-color: var(--signal-light); }
-.team .btn--solid { background: var(--signal-light); color: var(--ink); }
-.team .btn--solid::before { background: var(--snow); }
-.team .btn--solid:hover { color: var(--ink); }
-
-/* footer */
-footer { background: var(--ink); color: #9C978B; border-top: 1px solid #2A2722; padding: 28px 0 36px; font-size: 14px; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
-footer a { color: #DDD8CC; }
-footer .src { flex-basis: 100%; font: 400 12px var(--font-mono); color: #7A7466; }
-
-@media (max-width: 1080px) {
-  .hero .wrap, .problem .wrap, .status .wrap, .team .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .hero { min-height: auto; }
-  .steps, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1100px) {
+  .app__body { grid-template-columns: minmax(0, 1fr) 280px; }
+  .app__side { display: none; }
+  .problem .wrap, .how__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile--wide { grid-column: span 2; }
 }
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   :root { --gutter: 20px; }
-  main > section { padding: 80px 0; }
   .nav__links { display: none; }
   .nav .wrap { justify-content: space-between; }
-  .brand span { display: none; }
-  .steps, .cards, .lists, .plan-line { grid-template-columns: minmax(0, 1fr); }
-  .hero__actions .btn { width: 100%; justify-content: center; }
-  .stat strong { font-size: 48px; }
-  .vrow { font-size: 16px; gap: 12px; }
-  .vrow .sq i { width: 14px; height: 14px; }
+  .sec { padding: 96px 0; }
+  .hero { padding-top: calc(var(--nav) + 40px); }
+  .hero__actions { width: 100%; }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .app__body { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .app__canvas { height: 300px; }
+  .app__panel { border-left: 0; border-top: 1px solid var(--ink-line); }
+  .chat { min-height: 330px; }
+  .app__title { display: none; }
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .tile--wide { grid-column: auto; }
+  .tile--wide .tile__shot { aspect-ratio: 16 / 9; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--ink-line); }
+  .vrow { font-size: 15px; gap: 12px; }
+  .sq i { width: 14px; height: 14px; }
+  .stat strong { font-size: 56px; }
+  .close__row .btn { flex: 1 1 100%; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Alt C, back to top"><b>Alt <em>C</em></b><span>by Altered Carbon</span></a>
+    <a class="brand" href="#top" aria-label="Alt C, back to top">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <b>Alt <em>C</em></b>
+    </a>
     <nav class="nav__links" aria-label="Sections">
       <a href="#problem">Problem</a>
       <a href="#how">How it works</a>
-      <a href="#prototype">Prototype</a>
-      <a href="#team">Team</a>
+      <a href="#product">Product</a>
     </nav>
     <a class="btn btn--solid" href="https://app.alteredcarbon.in">Open the prototype</a>
   </div>
 </header>
 
 <main id="main">
+  <!-- Hero: one sentence of product, and the product itself replaying its core moment -->
   <section class="hero" id="top">
-    <div class="wrap">
-      <div data-enter>
-        <p class="label label--signal">Alt C · for architecture and interior studios</p>
-        <h1 style="margin-top:20px">One wall moves. <em>Every team hears about it.</em></h1>
-        <p class="hero__sub">Alt C is a shared floor plan for small Indian studios. Resize a room and it moves the wall the room shares, redraws the plan, sections and elevations, and tells you which teams need to check the change.</p>
-        <div class="hero__actions">
-          <a class="btn btn--solid" href="https://app.alteredcarbon.in">Open the prototype <span class="arw">→</span></a>
-          <a class="btn btn--ghost" href="#how">See how it works</a>
-        </div>
-        <p class="hero__fact label"><span>Working prototype</span><span>Runs in the browser</span><span>No sign-up</span></p>
+    <div class="wrap hero__copy">
+      <a class="pill" href="https://app.alteredcarbon.in" data-enter><span class="live" aria-hidden="true"></span>Working prototype · open it in your browser</a>
+      <h1 data-enter="2">One wall moves.<br><em>Every team knows.</em></h1>
+      <p class="lead" data-enter="2">The shared floor plan for architecture studios. Change a room and Alt C redraws every drawing and tells each team what to check.</p>
+      <div class="hero__actions" data-enter="3">
+        <a class="btn btn--solid" href="https://app.alteredcarbon.in">Open the prototype <span class="arw">→</span></a>
+        <a class="btn btn--ghost" href="#how">See how it works</a>
       </div>
-      <div class="frame" data-enter="2">
-        <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>app.alteredcarbon.in · Khandelwal Residence</span></div>
-        <img src="assets/shots/copilot.jpg" width="2880" height="1800" alt="The Alt C editor: the kitchen has grown into the living room, and the co-pilot lists the wall that moved and the five teams who need to check it" fetchpriority="high">
+    </div>
+    <div class="wrap hero__stage" data-enter="3">
+      <div class="app" id="demo" role="img" aria-label="The Alt C editor: the kitchen grows into the living room, a note confirms the wall moved, and the co-pilot lists the five teams to tell">
+        <div class="app__bar" aria-hidden="true">
+          <span class="app__dots"><i></i><i></i><i></i></span>
+          <span class="app__title">Khandelwal Residence · Ground Floor · Rev 02</span>
+          <span class="app__status"><span>Autosaved</span><span class="on">● 2 online</span></span>
+        </div>
+        <div class="app__body" aria-hidden="true">
+          <div class="app__side"><span>Iterations</span><span class="on">Floor plans</span><span>Room fit</span><span>Interiors</span><span>Sections</span><span>Elevations</span><span>Presentations</span></div>
+          <div class="app__canvas">
+            <svg class="plan" viewBox="-0.3 -0.3 12.05 9.4" preserveAspectRatio="xMidYMid meet">
+              <rect class="room" x="0" y="0" width="5.2" height="6.15" id="r-living"/>
+              <rect class="room sel" x="0" y="6.15" width="5.2" height="2.65" id="r-kitchen"/>
+              <rect class="room" x="5.2" y="0" width="3.55" height="5.15"/>
+              <rect class="room" x="8.75" y="0" width="2.7" height="5.15"/>
+              <rect class="room" x="5.2" y="5.15" width="2.45" height="3.65"/>
+              <rect class="room" x="7.65" y="5.15" width="2.2" height="3.65"/>
+              <rect class="room" x="9.85" y="5.15" width="1.6" height="3.65"/>
+              <g class="wall" stroke-width=".23" fill="none"><rect x="0" y="0" width="11.45" height="8.8"/></g>
+              <g class="wall" stroke-width=".115">
+                <line x1="5.2" y1="0" x2="5.2" y2="8.8"/><line x1="8.75" y1="0" x2="8.75" y2="5.15"/>
+                <line x1="5.2" y1="5.15" x2="11.45" y2="5.15"/><line x1="7.65" y1="5.15" x2="7.65" y2="8.8"/><line x1="9.85" y1="5.15" x2="9.85" y2="8.8"/>
+              </g>
+              <line class="wall moving" id="w-move" x1="0" y1="6.15" x2="5.2" y2="6.15" stroke-width=".14"/>
+              <text x="2.6" y="3.0" id="t-living">LIVING ROOM</text><text class="area" x="2.6" y="3.4" id="a-living">32.0 m²</text>
+              <text x="2.6" y="7.4" id="t-kitchen">KITCHEN</text><text class="area" x="2.6" y="7.8" id="a-kitchen">13.8 m²</text>
+              <text x="6.97" y="2.5">BEDROOM 01</text><text class="area" x="6.97" y="2.9">18.3 m²</text>
+              <text x="10.1" y="2.5">BEDROOM 02</text><text class="area" x="10.1" y="2.9">13.9 m²</text>
+              <text x="6.42" y="6.9">STUDY</text><text class="area" x="6.42" y="7.3">8.9 m²</text>
+              <text x="8.75" y="6.9">BATH</text><text class="area" x="8.75" y="7.3">8.0 m²</text>
+              <text x="10.65" y="6.9">UTILITY</text><text class="area" x="10.65" y="7.3">5.8 m²</text>
+            </svg>
+            <div class="toast" id="toast"><b>Wall moved</b><span>Living Room 32.0 → 26.8 m² · Kitchen 13.8 → 19.0 m²</span></div>
+          </div>
+          <div class="app__panel">
+            <div class="app__tabs"><span>Properties</span><span>Review</span><span class="on">Co-pilot</span></div>
+            <div class="chat">
+              <div class="bubble" data-step>What does this change affect?</div>
+              <div class="report" data-step>
+                <span class="tool">⚙ What changed</span>
+                <span>The wall between Living Room and Kitchen moved 1.00 m north. Compliance 10/10.</span>
+              </div>
+              <div class="report" data-step>
+                <span class="tool">Tell 5 teams</span>
+                <span class="team" data-team><i>✓</i>Structural engineer<em>beams, lintels</em></span>
+                <span class="team" data-team><i>✓</i>Services consultant<em>plumbing</em></span>
+                <span class="team" data-team><i>✓</i>Interior designer<em>re-fit</em></span>
+                <span class="team" data-team><i>✓</i>Estimator<em>quantities</em></span>
+                <span class="team" data-team><i>✓</i>Contractor<em>issue Rev 02</em></span>
+              </div>
+            </div>
+            <div class="app__input">Ask the co-pilot…</div>
+          </div>
+        </div>
+        <button class="replay" id="replay" type="button" aria-label="Pause the animation">❚❚ Pause</button>
       </div>
     </div>
   </section>
 
-  <section class="problem" id="problem">
+  <!-- Problem -->
+  <section class="sec problem" id="problem">
     <div class="wrap">
       <div>
-        <div class="sec-head">
-          <p class="label">The problem</p>
-          <h2>A client asks for a bigger kitchen, and six teams are on six different plans</h2>
-        </div>
-        <div class="story">
-          <p>The architect moves one wall by a metre. The interior designer, the structural and services consultants, the estimator and the contractor each find out later: from a PDF, a WhatsApp message, or on site.</p>
-          <p>In a studio of two to fifteen people, every change is chased by hand across three or more tools, and nobody can say who is still working from the old drawing.</p>
+        <div class="sec__head">
+          <p class="eyebrow">The problem</p>
+          <h2>Six teams, six versions of <em>the same plan</em></h2>
+          <p class="lead">A client asks for a bigger kitchen. By the time the change reaches site, the contractor is building from version two.</p>
         </div>
         <div class="stat">
           <strong>52%</strong>
-          <p>of rework worldwide comes from poor project data and miscommunication.<small>FMI and PlanGrid survey of 599 construction leaders, 2018</small></p>
+          <p>of rework worldwide comes from poor project data and miscommunication.<small>FMI &amp; PlanGrid · 599 construction leaders · 2018</small></p>
         </div>
       </div>
-      <div class="versions" role="table" aria-label="Which plan version each team is using">
-        <div class="versions__head" role="row"><span class="label" role="columnheader">Team</span><span class="label" role="columnheader">Plan they are using</span></div>
+      <div class="board" role="table" aria-label="Which version of the plan each team is using">
+        <div class="board__head" role="row"><span role="columnheader">Team</span><span role="columnheader">Plan in use</span></div>
         <div class="vrow" role="row"><span role="cell">Architect</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b role="cell">v5</b></div>
         <div class="vrow" role="row"><span role="cell">Interior designer</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b role="cell">v4</b></div>
         <div class="vrow" role="row"><span role="cell">Structural engineer</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b role="cell">v3</b></div>
         <div class="vrow" role="row"><span role="cell">Services consultant</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b role="cell">v3</b></div>
         <div class="vrow" role="row"><span role="cell">Estimator</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b role="cell">v4</b></div>
-        <div class="vrow is-late" role="row"><span role="cell">Contractor, building on site</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b role="cell">v2</b></div>
+        <div class="vrow late" role="row"><span role="cell">Contractor, on site</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b role="cell">v2</b></div>
       </div>
     </div>
   </section>
 
-  <section id="how">
+  <!-- How it works: three clickable steps swap one large screen -->
+  <section class="sec how" id="how">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="label">How it works</p>
-        <h2>Change the plan once and Alt C works out who it affects</h2>
+      <div class="sec__head">
+        <p class="eyebrow">How it works</p>
+        <h2>Change it once and <em>let the plan follow</em></h2>
       </div>
-      <div class="steps">
-        <div class="step">
-          <div class="shot" style="--pos: 40% 45%"><img src="assets/shots/step-edit.jpg" alt="Floor plan in the Alt C editor with the kitchen selected and its new size applied" loading="lazy"></div>
-          <span class="no">01</span>
-          <h3>Edit the plan</h3>
-          <p>Rooms share real walls. Make the kitchen deeper and the living room gives up the space: nothing overlaps, and the area schedule and building-code checks update as you type.</p>
+      <div class="how__grid">
+        <div class="tabs" role="tablist" aria-label="Steps">
+          <button class="tab" role="tab" id="tab-1" aria-controls="screen" aria-selected="true" data-shot="0"><span class="no">01</span><b>Edit the plan</b><span>Rooms share real walls, so a neighbour gives up the space.</span></button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="screen" aria-selected="false" data-shot="1"><span class="no">02</span><b>Ask what it affects</b><span>Walls moved, code checks, and which teams must look.</span></button>
+          <button class="tab" role="tab" id="tab-3" aria-controls="screen" aria-selected="false" data-shot="2"><span class="no">03</span><b>Every drawing follows</b><span>Sections and elevations redraw from the same plan.</span></button>
         </div>
-        <div class="step">
-          <div class="shot shot--panel"><img src="assets/shots/step-ask.jpg" alt="The co-pilot's change report: rooms resized, the wall that moved, and five teams to tell" loading="lazy"></div>
-          <span class="no">02</span>
-          <h3>Ask what it affects</h3>
-          <p>The co-pilot compares the plan with the last revision: which walls moved, which rooms changed, what now fails the code, and which teams have to check it.</p>
-        </div>
-        <div class="step">
-          <div class="shot" style="--pos: 60% 50%"><img src="assets/shots/step-draw.jpg" alt="A section drawn from the plan, with the cut line shown on a small key plan" loading="lazy"></div>
-          <span class="no">03</span>
-          <h3>Every drawing follows</h3>
-          <p>Sections and elevations are drawn from the same plan, so they redraw the moment it changes. Export DXF, PDF, PNG or SVG for teams still on other tools.</p>
+        <div class="screen" id="screen" role="tabpanel" aria-live="polite">
+          <img class="is-on" src="assets/shots/step-edit.jpg" alt="The kitchen made deeper in the Alt C editor, with a note showing the living room shrank" style="--pos: 30% 40%">
+          <img src="assets/shots/copilot.jpg" alt="The co-pilot's change report naming the moved wall and five teams" style="--pos: 100% 0%" loading="lazy">
+          <img src="assets/shots/elevations.jpg" alt="Elevations drawn from the plan with doors, windows and levels" style="--pos: 50% 20%" loading="lazy">
         </div>
       </div>
     </div>
   </section>
 
-  <section class="proto" id="prototype">
+  <!-- Product -->
+  <section class="sec" id="product">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="label">The prototype</p>
-        <h2>What you can try in the browser today</h2>
-        <p>Three sample projects are ready to open. Everything saves in your own browser, so try anything; on a laptop or desktop.</p>
+      <div class="sec__head">
+        <p class="eyebrow">Inside the prototype</p>
+        <h2>From brief to <em>presentation sheet</em> in one plan</h2>
       </div>
-      <div class="cards">
-        <a class="card" href="https://app.alteredcarbon.in/p/local-khandelwal/iterations">
-          <div class="shot" style="--pos: 50% 40%"><img src="assets/shots/iterations.jpg" width="2880" height="1800" alt="A board of plan options with scores" loading="lazy"></div>
-          <div class="body"><h3>Space iterations</h3><p>Eight to sixteen plan options from a brief, each scored for the building code, room adjacency and how well the furniture fits.</p></div>
+      <div class="bento">
+        <a class="tile tile--wide" href="https://app.alteredcarbon.in/p/local-khandelwal/iterations">
+          <span class="go" aria-hidden="true">→</span>
+          <div class="tile__text"><h3>Space iterations</h3><p>Eight to sixteen plan options from a brief, each scored.</p></div>
+          <div class="tile__shot" style="--pos: 50% 0%"><img src="assets/shots/tile-iterations.jpg" alt="A board of scored plan options" loading="lazy"></div>
         </a>
-        <a class="card" href="https://app.alteredcarbon.in/p/local-khandelwal/fit">
-          <div class="shot" style="--pos: 40% 45%"><img src="assets/shots/fit.jpg" width="2880" height="1800" alt="A bedroom laid out with furniture, walkways and the door swing" loading="lazy"></div>
-          <div class="body"><h3>Room fit</h3><p>Lays out furniture with walkways and door swings, then finds the nearest room size that works and meets the code.</p></div>
+        <a class="tile" href="https://app.alteredcarbon.in/p/local-khandelwal/fit">
+          <span class="go" aria-hidden="true">→</span>
+          <div class="tile__text"><h3>Room fit</h3><p>Furniture, walkways and door swings, checked.</p></div>
+          <div class="tile__shot" style="--pos: 40% 62%"><img src="assets/shots/tile-fit.jpg" alt="A living room laid out with furniture and clearances" loading="lazy"></div>
         </a>
-        <a class="card" href="https://app.alteredcarbon.in/p/local-khandelwal/elevations">
-          <div class="shot" style="--pos: 45% 25%"><img src="assets/shots/elevations.jpg" width="2880" height="1800" alt="North and east elevations drawn from the plan" loading="lazy"></div>
-          <div class="body"><h3>Sections and elevations</h3><p>Drawn from the plan with doors, windows and levels, and redrawn every time the plan changes.</p></div>
+        <a class="tile" href="https://app.alteredcarbon.in/p/local-khandelwal/sections">
+          <span class="go" aria-hidden="true">→</span>
+          <div class="tile__text"><h3>Sections and elevations</h3><p>Drawn from the plan, redrawn on every change.</p></div>
+          <div class="tile__shot" style="--pos: 50% 40%"><img src="assets/shots/tile-section.jpg" alt="A section through three rooms with levels and dimensions" loading="lazy"></div>
         </a>
-        <a class="card" href="https://app.alteredcarbon.in/p/local-khandelwal/interiors">
-          <div class="shot" style="--pos: 70% 45%"><img src="assets/shots/interiors.jpg" width="2880" height="1800" alt="A moodboard beside a furnished 3D view of the plan" loading="lazy"></div>
-          <div class="body"><h3>Interiors</h3><p>Moodboards in seven directions and a furnished 3D model with views of every room.</p></div>
-        </a>
-        <a class="card" href="https://app.alteredcarbon.in/p/local-khandelwal/presentations">
-          <div class="shot" style="--pos: 50% 40%"><img src="assets/shots/presentation.jpg" width="2880" height="1800" alt="A presentation sheet of the plan with a title block" loading="lazy"></div>
-          <div class="body"><h3>Presentation sheets</h3><p>A titled 1:100 sheet with revision and date, exported as DXF, PDF, PNG or SVG.</p></div>
-        </a>
-        <div class="card card--ink">
-          <div class="body">
-            <div style="display:grid;gap:10px"><h3>A co-pilot that edits the plan</h3><p>Ask in plain words: make the kitchen 19 m², what does this change affect, furnish every room. It works offline, or with your own AI key.</p></div>
-            <div class="providers" aria-label="Supported AI providers"><span>OpenAI</span><span>Anthropic</span><span>Gemini</span><span>Groq</span><span>OpenRouter</span></div>
+        <div class="tile tile--ink">
+          <div class="tile__text"><h3>A co-pilot that edits</h3><p>Plain words in, plan changes out.</p></div>
+          <div class="prompt" aria-live="off"><span id="typed"></span><span class="caret" aria-hidden="true"></span><small id="typed-tool"></small></div>
+          <div class="logos">
+            <span><img src="assets/icons/openai.svg" alt="OpenAI" width="39" height="40"></span>
+            <span><img src="assets/icons/anthropic.svg" alt="Anthropic" width="40" height="28"></span>
+            <span><img src="assets/icons/gemini.svg" alt="Gemini" width="40" height="40"></span>
+            <span class="wide"><img src="assets/icons/groq.svg" alt="Groq" width="40" height="11"></span>
+            <small>or offline</small>
           </div>
         </div>
+        <a class="tile" href="https://app.alteredcarbon.in/p/local-khandelwal/presentations">
+          <span class="go" aria-hidden="true">→</span>
+          <div class="tile__text"><h3>Presentation sheets</h3><p>1:100 sheets. DXF, PDF, PNG and SVG.</p></div>
+          <div class="tile__shot" style="--pos: 50% 35%"><img src="assets/shots/tile-presentation.jpg" alt="A presentation sheet with a title block" loading="lazy"></div>
+        </a>
+        <a class="tile tile--wide" href="https://app.alteredcarbon.in/p/local-khandelwal/interiors">
+          <span class="go" aria-hidden="true">→</span>
+          <div class="tile__text"><h3>Interiors</h3><p>Seven moodboard directions and a furnished 3D model.</p></div>
+          <div class="tile__shot" style="--pos: 50% 30%"><img src="assets/shots/tile-interiors.jpg" alt="A moodboard beside a furnished 3D view" loading="lazy"></div>
+        </a>
+        <div class="tile">
+          <div class="tile__text"><h3>Built for Indian studios</h3><p>NBC 2016 minimums, checked as you draw.</p></div>
+          <ul class="checks" aria-label="Example building-code checks">
+            <li><span class="ok">✓</span>Bedroom 01 · 18.3 m²<em>needs 7.5 m²</em></li>
+            <li><span class="ok">✓</span>Kitchen · 2.65 m wide<em>needs 1.80 m</em></li>
+            <li><span class="ok">✓</span>Pooja · 3.0 m²<em>studio rule</em></li>
+            <li class="bad"><span>!</span>Bathroom · 1.10 m wide<em>needs 1.20 m</em></li>
+          </ul>
+        </div>
       </div>
-      <div class="proto__cta">
+    </div>
+  </section>
+
+  <!-- Close: the deck's last line, two ways in -->
+  <section class="close" id="start">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--signal-light)">Alt C · by Altered Carbon</p>
+      <h2 style="margin-top:22px">We’re here to rethink how <em>design happens.</em></h2>
+      <div class="close__row">
         <a class="btn btn--solid" href="https://app.alteredcarbon.in">Open the prototype <span class="arw">→</span></a>
-        <span class="muted">Sample projects only. Reset any time with <a class="link" href="https://app.alteredcarbon.in/?reset=1">a fresh start</a>.</span>
+        <a class="btn" href="mailto:studio@alteredcarbon.in?subject=Alt%20C%20pilot">Pilot it in your studio</a>
       </div>
-    </div>
-  </section>
-
-  <section class="status" id="status">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label">Where it stands</p>
-        <h2>What works today, and what the pilot studios add</h2>
-        <p>Alt C runs on sample data today. The next six months test it on real projects with real studios.</p>
-      </div>
-      <div>
-        <div class="lists">
-          <div>
-            <h3>Works today</h3>
-            <ul>
-              <li>Room edits that move the shared wall</li>
-              <li>Change reports that name the teams</li>
-              <li>Plan options, room fit and code checks</li>
-              <li>Sections, elevations and exports</li>
-              <li>Live review notes across devices</li>
-            </ul>
-          </div>
-          <div class="next">
-            <h3>Coming with the pilots</h3>
-            <ul>
-              <li>Upload drawings from AutoCAD, SketchUp and Revit</li>
-              <li>Each team approves or objects to a change</li>
-              <li>Multi-storey plans</li>
-              <li>Studio accounts and shared projects</li>
-              <li>Faster plan reading from drawings</li>
-            </ul>
-          </div>
-        </div>
-        <div class="plan-line">
-          <div><span class="label">Months 1–2</span><b>Check the problem</b><span>30 studio interviews</span></div>
-          <div><span class="label">Months 3–4</span><b>Check the solution</b><span>3 to 5 pilot studios on live projects</span></div>
-          <div><span class="label">Months 5–6</span><b>Check the price</b><span>The first paying studios</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="team" id="team">
-    <div class="wrap">
-      <div>
-        <p class="label">Who is building it</p>
-        <h2 style="margin-top:18px">Built by an architect who has <em>chased these changes.</em></h2>
-        <p>Alt C comes from Anushka Gupta, an architect who has run Studio Altered Carbon since 2024 and worked on product at Revalu, a materials platform for architects.</p>
-      </div>
-      <div class="pilot">
-        <p class="label">Pilot studios</p>
-        <h3>Run a studio of 2 to 15 people? Try Alt C on a live project.</h3>
-        <div class="hero__actions" style="margin-top:4px">
-          <a class="btn btn--solid" href="mailto:studio@alteredcarbon.in?subject=Alt%20C%20pilot">Email us about a pilot</a>
-          <a class="btn" href="https://app.alteredcarbon.in" style="color:var(--snow)">Open the prototype</a>
-        </div>
+      <div class="facts">
+        <div><span>Now</span><b>Working prototype on sample projects</b></div>
+        <div><span>Next</span><b>Pilots with 3 to 5 studios on live work</b></div>
+        <div><span>Built by</span><b>Anushka Gupta, architect, Studio Altered Carbon</b></div>
       </div>
     </div>
   </section>
@@ -391,10 +489,98 @@ footer .src { flex-basis: 100%; font: 400 12px var(--font-mono); color: #7A7466;
 
 <footer>
   <div class="wrap">
-    <span>Alt C is a product of Altered Carbon · Made in India</span>
-    <span><a class="link" href="https://app.alteredcarbon.in" style="color:#DDD8CC">Prototype</a> · <a class="link" href="mailto:studio@alteredcarbon.in" style="color:#DDD8CC">studio@alteredcarbon.in</a></span>
-    <span class="src">Screens are from the Alt C prototype with sample projects. Rework figure: FMI and PlanGrid, Construction Disconnected, 2018.</span>
+    <span>© 2026 Altered Carbon · Made in India</span>
+    <span><a href="https://app.alteredcarbon.in">Prototype</a> · <a href="mailto:studio@alteredcarbon.in">studio@alteredcarbon.in</a></span>
+    <span>Screens from the Alt C prototype. Product names and logos are trademarks of their owners.</span>
   </div>
 </footer>
+
+<script>
+// Nav: solid once the page scrolls
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// How it works: clickable steps swap the screen (arrow keys move between them)
+const tabs = [...document.querySelectorAll('.tab')];
+const shots = [...document.querySelectorAll('#screen img')];
+const pick = (i, focus) => {
+  tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+  shots.forEach((s, j) => s.classList.toggle('is-on', i === j));
+  if (focus) tabs[i].focus();
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => pick(i));
+  t.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); pick((i + 1) % tabs.length, true); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); pick((i + tabs.length - 1) % tabs.length, true); }
+  });
+});
+pick(0);
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Hero: replay the core moment. The kitchen's wall slides 1 m north, the areas count,
+// the note appears, then the co-pilot names the five teams. Pausable; still under reduced motion.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const living = $('r-living'), kitchen = $('r-kitchen'), wall = $('w-move');
+  const tl = $('t-living'), al = $('a-living'), tk = $('t-kitchen'), ak = $('a-kitchen');
+  const toast = $('toast'), steps = [...document.querySelectorAll('[data-step]')], teams = [...document.querySelectorAll('[data-team]')];
+  const btn = $('replay');
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const draw = (k) => { // k: 0 → 1, the wall goes from y 6.15 to 5.15
+    const y = 6.15 - k;
+    living.setAttribute('height', y); kitchen.setAttribute('y', y); kitchen.setAttribute('height', 8.8 - y);
+    wall.setAttribute('y1', y); wall.setAttribute('y2', y);
+    tl.setAttribute('y', y / 2 - 0.05); al.setAttribute('y', y / 2 + 0.35);
+    tk.setAttribute('y', (y + 8.8) / 2 - 0.05); ak.setAttribute('y', (y + 8.8) / 2 + 0.35);
+    al.textContent = `${(5.2 * y).toFixed(1)} m²`; ak.textContent = `${(5.2 * (8.8 - y)).toFixed(1)} m²`;
+  };
+  const reset = () => { draw(0); toast.classList.remove('is-on'); steps.forEach((s) => s.classList.remove('is-on')); teams.forEach((t) => t.classList.remove('is-on')); };
+  const finale = () => { draw(1); toast.classList.add('is-on'); steps.forEach((s) => s.classList.add('is-on')); teams.forEach((t) => t.classList.add('is-on')); };
+  if (still) { finale(); btn.hidden = true; return; }
+  const LOOP = 9000; // ms
+  let t0 = performance.now(), paused = false, pausedAt = 0, raf;
+  const frame = (now) => {
+    const t = (now - t0) % LOOP;
+    if (t < 900) reset();
+    else if (t < 2300) draw(ease((t - 900) / 1400));
+    else {
+      draw(1);
+      toast.classList.toggle('is-on', t > 2300 && t < 8200);
+      steps[0].classList.toggle('is-on', t > 3000);
+      steps[1].classList.toggle('is-on', t > 3600);
+      steps[2].classList.toggle('is-on', t > 4300);
+      teams.forEach((el, i) => el.classList.toggle('is-on', t > 4600 + i * 300));
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+  btn.addEventListener('click', () => {
+    paused = !paused;
+    if (paused) { cancelAnimationFrame(raf); pausedAt = performance.now(); btn.textContent = '▶ Play'; btn.setAttribute('aria-label', 'Play the animation'); }
+    else { t0 += performance.now() - pausedAt; raf = requestAnimationFrame(frame); btn.textContent = '❚❚ Pause'; btn.setAttribute('aria-label', 'Pause the animation'); }
+  });
+})();
+
+// Co-pilot tile: prompts the prototype really understands, typed one after another
+(() => {
+  const el = document.getElementById('typed'), tool = document.getElementById('typed-tool');
+  const lines = [['Make the kitchen 19 m²', '⚙ Edit room'], ['What does this change affect?', '⚙ What changed'], ['Furnish every room', '⚙ Fit rooms'], ['Bombay Deco moodboard', '⚙ Moodboard']];
+  if (still) { el.textContent = lines[0][0]; tool.textContent = lines[0][1]; return; }
+  let i = 0;
+  const type = () => {
+    const [text, name] = lines[i % lines.length]; let n = 0; tool.textContent = '';
+    const tick = () => {
+      el.textContent = text.slice(0, ++n);
+      if (n < text.length) setTimeout(tick, 45);
+      else { setTimeout(() => (tool.textContent = name), 350); setTimeout(() => { i++; type(); }, 2400); }
+    };
+    tick();
+  };
+  type();
+})();
+</script>
 </body>
 </html>
