@@ -27,7 +27,7 @@
   --ink: #161412; --ink-2: #22201C; --ink-3: #2E2B26; --ink-line: #38342E;
   --graphite: #4A463E; --graphite-2: #6B665B; --on-ink: #EDEAE2; --on-ink-2: #B8B3A7; --on-ink-3: #8A8579;
   --signal: #2A4FD0; --signal-deep: #1E3F9B; --signal-light: #8EA8FF;
-  --rust: #C5572B; --mango: #F2A93B; --ok: #5A9B5C;
+  --rust: #C5572B; --rust-text: #A3421C; --mango: #F2A93B; --ok: #5A9B5C;
   --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -89,12 +89,9 @@ main > section { position: relative; }
     linear-gradient(to bottom, rgba(22,20,18,.05) 1px, transparent 1px) 0 0 / 48px 48px,
     var(--snow); }
 .hero__copy { text-align: center; display: grid; justify-items: center; }
-.pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border: 1px solid var(--snow-3); border-radius: 999px; background: var(--snow); font: 500 12px var(--font-mono); letter-spacing: .06em; text-decoration: none; color: var(--graphite); transition: border-color 220ms var(--ease), transform 220ms var(--ease); }
-.pill:hover { border-color: var(--ink); transform: translateY(-1px); }
-.pill .live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(90,155,92,.18); }
-.hero h1 { margin-top: 28px; font-size: clamp(52px, 7.4vw, 108px); letter-spacing: -0.045em; line-height: .98; }
+.hero h1 { font-size: clamp(46px, 6.6vw, 96px); letter-spacing: -0.045em; line-height: 1; }
 .hero .lead { margin-top: 26px; text-align: center; font-size: 20px; max-width: 40ch; }
-.hero__actions { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.hero__actions { margin-top: 44px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .hero__stage { margin-top: 64px; position: relative; }
 [data-enter] { animation: enter 1s var(--ease) both; }
 [data-enter="2"] { animation-delay: 140ms; }
@@ -102,7 +99,7 @@ main > section { position: relative; }
 @keyframes enter { from { opacity: 0; transform: translateY(22px); } }
 
 /* the live app window: a working replica of the editor replaying one change */
-.app { position: relative; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--ink); border: 1px solid var(--ink-line); border-bottom: 0; box-shadow: 0 40px 90px -30px rgba(22,20,18,.45), 0 12px 30px -12px rgba(22,20,18,.25); }
+.app { position: relative; transform-origin: 50% 0; will-change: transform; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--ink); border: 1px solid var(--ink-line); border-bottom: 0; box-shadow: 0 40px 90px -30px rgba(22,20,18,.45), 0 12px 30px -12px rgba(22,20,18,.25); }
 .app__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--ink-line); font: 400 11px var(--font-mono); color: var(--on-ink-3); letter-spacing: .04em; }
 .app__dots { display: flex; gap: 6px; }
 .app__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-3); }
@@ -144,29 +141,31 @@ main > section { position: relative; }
 .app__input { margin: 12px; border: 1px solid var(--ink-line); border-radius: 4px; padding: 10px 12px; font-size: 12px; color: var(--on-ink-3); }
 .replay { position: absolute; left: 14px; bottom: 14px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(22,20,18,.82); color: var(--on-ink); font-size: 12px; backdrop-filter: blur(6px); transition: background 200ms var(--ease); }
 .replay:hover { background: var(--ink); }
+.replay:focus-visible { outline: 2px solid var(--signal-light); outline-offset: 2px; }
 
 /* ── sections ───────────────────────────────────────────────────────── */
-.sec { padding: 140px 0; }
+.sec { padding: 120px 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 .sec__head { display: grid; gap: 18px; margin-bottom: 64px; max-width: 760px; }
 
-/* problem */
-.problem .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 88px; align-items: center; }
-.problem .sec__head { margin-bottom: 0; }
-.stat { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--snow-3); display: flex; gap: 22px; align-items: baseline; }
+/* problem: the chain */
+.chain { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 36px; }
+.node { position: relative; display: grid; gap: 4px; align-content: start; min-height: 132px; padding: 16px 14px; background: var(--snow); border: 1px solid var(--snow-3); border-radius: 8px; transition: border-color 220ms var(--ease), transform 220ms var(--ease); }
+.node:hover { border-color: var(--ink); transform: translateY(-2px); }
+.node + .node::before { content: ''; position: absolute; top: 50%; left: -37px; width: 36px; border-top: 1.5px dashed var(--rust); }
+.node + .node::after { content: ''; position: absolute; top: calc(50% - 4px); left: -9px; border: 4px solid transparent; border-left: 6px solid var(--rust); }
+.node .via { position: absolute; bottom: calc(100% + 8px); left: 0; font: 500 11px var(--font-mono); color: var(--rust-text); white-space: nowrap; }
+.node .code { font: 500 11px var(--font-mono); color: var(--graphite-2); letter-spacing: .08em; }
+.node b { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+.node .tool { font-size: 13.5px; color: var(--graphite); }
+.node--site { background: var(--rust-text); border-color: var(--rust-text); color: var(--snow); }
+.node--site .code, .node--site .tool { color: var(--snow); }
+.node--site:hover { border-color: var(--ink); }
+.problem__foot { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--snow-3); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; }
+.chain__note { font-size: 22px; letter-spacing: -0.015em; max-width: 34ch; color: var(--ink); }
+.stat { display: flex; gap: 22px; align-items: baseline; }
 .stat strong { font-size: 72px; font-weight: 500; letter-spacing: -0.05em; line-height: .9; color: var(--signal); }
 .stat p { font-size: 16px; color: var(--graphite); max-width: 30ch; }
 .stat small { display: block; margin-top: 8px; font: 400 11px var(--font-mono); color: var(--graphite-2); letter-spacing: .02em; }
-.board { background: var(--snow); border: 1px solid var(--snow-3); border-radius: 10px; padding: 8px 28px 16px; box-shadow: 0 30px 60px -36px rgba(22,20,18,.35); }
-.board__head { display: flex; justify-content: space-between; padding: 18px 0 14px; font: 500 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--graphite-2); border-bottom: 1px solid var(--ink); }
-.vrow { display: grid; grid-template-columns: 1fr auto 44px; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--snow-3); font-size: 18px; }
-.vrow:last-child { border-bottom: 0; }
-.sq { display: flex; gap: 6px; }
-.sq i { width: 22px; height: 22px; border: 1px solid var(--signal); border-radius: 3px; }
-.sq i.on { background: var(--signal); }
-.vrow b { font: 500 17px var(--font-mono); text-align: right; }
-.vrow.late { margin: 8px -16px 0; padding: 16px; border-radius: 6px; background: var(--rust); color: var(--snow); border: 0; }
-.vrow.late .sq i { border-color: rgba(244,244,241,.8); }
-.vrow.late .sq i.on { background: var(--ink); border-color: var(--ink); }
 
 /* how it works: tabs swap the screen */
 .how { background: var(--ink); color: var(--on-ink); }
@@ -215,13 +214,17 @@ a.tile:hover .go { background: var(--signal); border-color: var(--signal); color
 .checks li:last-child { border-bottom: 0; }
 .checks span { width: 18px; height: 18px; border-radius: 4px; display: grid; place-items: center; font-size: 11px; background: rgba(90,155,92,.16); color: #3E7A40; flex: none; }
 .checks em { margin-left: auto; font: 400 11px var(--font-mono); color: var(--graphite-2); font-style: normal; }
-.checks .bad { background: rgba(197,87,43,.07); color: var(--rust); }
+.checks .bad { background: rgba(197,87,43,.07); color: var(--rust-text); }
 .checks .bad span { background: var(--rust); color: var(--snow); }
 .logos small { margin-left: 6px; font-size: 13px; color: var(--on-ink-3); }
 
 /* close */
-.close { background: var(--ink); color: var(--on-ink); padding: 160px 0 0; overflow: hidden;
+.close { background: var(--ink); color: var(--on-ink); padding: 160px 0 0; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
   background-image: linear-gradient(to right, rgba(237,234,226,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(237,234,226,.05) 1px, transparent 1px); background-size: 48px 48px; }
+/* the grid answers the cursor: cells under it invert, and so does any text they cross */
+.close { position: relative; }
+.close .wrap { position: relative; z-index: 1; }
+.gridfx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; mix-blend-mode: difference; }
 .close h2 { font-size: clamp(48px, 7vw, 104px); letter-spacing: -0.045em; line-height: .98; max-width: 12ch; }
 .close h2 em { color: var(--signal-light); }
 .close__row { margin-top: 48px; display: flex; gap: 12px; flex-wrap: wrap; }
@@ -235,15 +238,20 @@ a.tile:hover .go { background: var(--signal); border-color: var(--signal); color
 .facts div + div { padding-left: 24px; border-left: 1px solid var(--ink-line); }
 .facts span { font: 500 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--on-ink-3); }
 .facts b { font-weight: 500; font-size: 19px; letter-spacing: -0.01em; }
+.facts b small { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; color: var(--on-ink-2); letter-spacing: 0; }
 footer { background: var(--ink); color: var(--on-ink-3); font-size: 13px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; padding-top: 26px; padding-bottom: 34px; border-top: 1px solid var(--ink-line); }
-footer a { color: var(--on-ink-2); text-decoration: none; }
-footer a:hover { color: var(--on-ink); }
+footer a { color: var(--on-ink-2); text-decoration: none; background: linear-gradient(var(--signal-light), var(--signal-light)) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: color 220ms var(--ease), background-size 300ms var(--ease); }
+footer a:hover { color: var(--signal-light); background-size: 100% 1px; }
+footer .wrap > span { transition: color 220ms var(--ease); }
+footer .wrap > span:hover { color: var(--on-ink-2); }
 
 @media (max-width: 1100px) {
   .app__body { grid-template-columns: minmax(0, 1fr) 280px; }
   .app__side { display: none; }
-  .problem .wrap, .how__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .how__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 56px; }
+  .node:nth-child(5)::before, .node:nth-child(5)::after { display: none; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile--wide { grid-column: span 2; }
 }
@@ -257,6 +265,8 @@ footer a:hover { color: var(--on-ink); }
   .hero__actions .btn { flex: 1 1 100%; }
   .app__body { grid-template-columns: minmax(0, 1fr); height: auto; }
   .app__canvas { height: 300px; }
+  .hero { padding-bottom: 48px; }
+  .app { border-radius: 12px; border-bottom: 1px solid var(--ink-line); }
   .app__panel { border-left: 0; border-top: 1px solid var(--ink-line); }
   .chat { min-height: 330px; }
   .app__title { display: none; }
@@ -265,9 +275,14 @@ footer a:hover { color: var(--on-ink); }
   .tile--wide .tile__shot { aspect-ratio: 16 / 9; }
   .facts { grid-template-columns: minmax(0, 1fr); }
   .facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--ink-line); }
-  .vrow { font-size: 15px; gap: 12px; }
-  .sq i { width: 14px; height: 14px; }
-  .stat strong { font-size: 56px; }
+  .chain { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .node { min-height: 0; }
+  .node + .node::before { top: -34px; left: 26px; width: 0; height: 32px; border-top: 0; border-left: 1.5px dashed var(--rust); }
+  .node + .node::after { top: -9px; left: 22px; border: 4px solid transparent; border-top: 6px solid var(--rust); }
+  .node .via { left: 40px; bottom: calc(100% + 10px); }
+  .node:nth-child(5)::before, .node:nth-child(5)::after { display: block; }
+  .problem__foot { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .stat strong { font-size: 56px; }
   .close__row .btn { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -289,7 +304,7 @@ footer a:hover { color: var(--on-ink); }
       <a href="#how">How it works</a>
       <a href="#product">Product</a>
     </nav>
-    <a class="btn btn--solid" href="https://app.alteredcarbon.in">Open the prototype</a>
+    <a class="btn btn--solid" href="https://app.alteredcarbon.in">Try it now</a>
   </div>
 </header>
 
@@ -297,11 +312,9 @@ footer a:hover { color: var(--on-ink); }
   <!-- Hero: one sentence of product, and the product itself replaying its core moment -->
   <section class="hero" id="top">
     <div class="wrap hero__copy">
-      <a class="pill" href="https://app.alteredcarbon.in" data-enter><span class="live" aria-hidden="true"></span>Working prototype · open it in your browser</a>
-      <h1 data-enter="2">One wall moves.<br><em>Every team knows.</em></h1>
-      <p class="lead" data-enter="2">The shared floor plan for architecture studios. Change a room and Alt C redraws every drawing and tells each team what to check.</p>
-      <div class="hero__actions" data-enter="3">
-        <a class="btn btn--solid" href="https://app.alteredcarbon.in">Open the prototype <span class="arw">→</span></a>
+      <h1 data-enter>The floor plan that tells<br><em>every team what changed.</em></h1>
+      <div class="hero__actions" data-enter="2">
+        <a class="btn btn--solid" href="https://app.alteredcarbon.in">Try it now</a>
         <a class="btn btn--ghost" href="#how">See how it works</a>
       </div>
     </div>
@@ -364,28 +377,28 @@ footer a:hover { color: var(--on-ink); }
     </div>
   </section>
 
-  <!-- Problem -->
+  <!-- Problem: the studio's workflow as a chain of tools that never share one plan -->
   <section class="sec problem" id="problem">
     <div class="wrap">
-      <div>
-        <div class="sec__head">
-          <p class="eyebrow">The problem</p>
-          <h2>Six teams, six versions of <em>the same plan</em></h2>
-          <p class="lead">A client asks for a bigger kitchen. By the time the change reaches site, the contractor is building from version two.</p>
-        </div>
+      <div class="sec__head">
+        <p class="eyebrow">The problem</p>
+        <h2>Architecture runs on<br><em>disconnected tools</em></h2>
+      </div>
+      <ol class="chain" aria-label="How a design travels today">
+        <li class="node"><span class="code">01</span><b>Brief</b><span class="tool">Meeting room</span></li>
+        <li class="node"><span class="via">via handoff</span><span class="code">02</span><b>Sketch</b><span class="tool">Trace paper</span></li>
+        <li class="node"><span class="via">re-entered</span><span class="code">03</span><b>Floor plan</b><span class="tool">AutoCAD, Revit</span></li>
+        <li class="node"><span class="via">via PDF export</span><span class="code">04</span><b>Presentation</b><span class="tool">InDesign, Canva</span></li>
+        <li class="node"><span class="via">via WhatsApp</span><span class="code">05</span><b>Working drawings</b><span class="tool">Another firm</span></li>
+        <li class="node"><span class="via">which version?</span><span class="code">06</span><b>Materials</b><span class="tool">A spreadsheet</span></li>
+        <li class="node node--site"><span class="via">via phone call</span><span class="code">07 ⚠</span><b>Site</b><span class="tool">Building from v2</span></li>
+      </ol>
+      <div class="problem__foot">
+        <p class="chain__note">Every tool makes something. None of them share one plan, so every handoff loses part of the change.</p>
         <div class="stat">
           <strong>52%</strong>
           <p>of rework worldwide comes from poor project data and miscommunication.<small>FMI &amp; PlanGrid · 599 construction leaders · 2018</small></p>
         </div>
-      </div>
-      <div class="board" role="table" aria-label="Which version of the plan each team is using">
-        <div class="board__head" role="row"><span role="columnheader">Team</span><span role="columnheader">Plan in use</span></div>
-        <div class="vrow" role="row"><span role="cell">Architect</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b role="cell">v5</b></div>
-        <div class="vrow" role="row"><span role="cell">Interior designer</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b role="cell">v4</b></div>
-        <div class="vrow" role="row"><span role="cell">Structural engineer</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b role="cell">v3</b></div>
-        <div class="vrow" role="row"><span role="cell">Services consultant</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b role="cell">v3</b></div>
-        <div class="vrow" role="row"><span role="cell">Estimator</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b role="cell">v4</b></div>
-        <div class="vrow late" role="row"><span role="cell">Contractor, on site</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b role="cell">v2</b></div>
       </div>
     </div>
   </section>
@@ -395,7 +408,7 @@ footer a:hover { color: var(--on-ink); }
     <div class="wrap">
       <div class="sec__head">
         <p class="eyebrow">How it works</p>
-        <h2>Change it once and <em>let the plan follow</em></h2>
+        <h2>Change it once and<br><em>let the plan follow</em></h2>
       </div>
       <div class="how__grid">
         <div class="tabs" role="tablist" aria-label="Steps">
@@ -404,9 +417,9 @@ footer a:hover { color: var(--on-ink); }
           <button class="tab" role="tab" id="tab-3" aria-controls="screen" aria-selected="false" data-shot="2"><span class="no">03</span><b>Every drawing follows</b><span>Sections and elevations redraw from the same plan.</span></button>
         </div>
         <div class="screen" id="screen" role="tabpanel" aria-live="polite">
-          <img class="is-on" src="assets/shots/step-edit.jpg" alt="The kitchen made deeper in the Alt C editor, with a note showing the living room shrank" style="--pos: 30% 40%">
-          <img src="assets/shots/copilot.jpg" alt="The co-pilot's change report naming the moved wall and five teams" style="--pos: 100% 0%" loading="lazy">
-          <img src="assets/shots/elevations.jpg" alt="Elevations drawn from the plan with doors, windows and levels" style="--pos: 50% 20%" loading="lazy">
+          <img class="is-on" src="assets/shots/step-edit.jpg" alt="The kitchen made deeper in the Alt C editor, with a note showing the living room shrank">
+          <img src="assets/shots/step-ask.jpg" alt="The co-pilot's change report: the wall that moved, the rooms that changed and the teams to tell" loading="lazy">
+          <img src="assets/shots/step-draw.jpg" alt="The north elevation drawn from the plan, with windows and levels" loading="lazy">
         </div>
       </div>
     </div>
@@ -423,17 +436,17 @@ footer a:hover { color: var(--on-ink); }
         <a class="tile tile--wide" href="https://app.alteredcarbon.in/p/local-khandelwal/iterations">
           <span class="go" aria-hidden="true">→</span>
           <div class="tile__text"><h3>Space iterations</h3><p>Eight to sixteen plan options from a brief, each scored.</p></div>
-          <div class="tile__shot" style="--pos: 50% 0%"><img src="assets/shots/tile-iterations.jpg" alt="A board of scored plan options" loading="lazy"></div>
+          <div class="tile__shot" style="--pos: 0% 0%"><img src="assets/shots/tile-iterations.jpg" alt="A board of scored plan options" loading="lazy"></div>
         </a>
         <a class="tile" href="https://app.alteredcarbon.in/p/local-khandelwal/fit">
           <span class="go" aria-hidden="true">→</span>
           <div class="tile__text"><h3>Room fit</h3><p>Furniture, walkways and door swings, checked.</p></div>
-          <div class="tile__shot" style="--pos: 40% 62%"><img src="assets/shots/tile-fit.jpg" alt="A living room laid out with furniture and clearances" loading="lazy"></div>
+          <div class="tile__shot" style="--pos: 50% 45%"><img src="assets/shots/tile-fit.jpg" alt="A living room laid out with furniture and clearances" loading="lazy"></div>
         </a>
         <a class="tile" href="https://app.alteredcarbon.in/p/local-khandelwal/sections">
           <span class="go" aria-hidden="true">→</span>
           <div class="tile__text"><h3>Sections and elevations</h3><p>Drawn from the plan, redrawn on every change.</p></div>
-          <div class="tile__shot" style="--pos: 50% 40%"><img src="assets/shots/tile-section.jpg" alt="A section through three rooms with levels and dimensions" loading="lazy"></div>
+          <div class="tile__shot" style="--pos: 0% 50%"><img src="assets/shots/tile-section.jpg" alt="A section through three rooms with levels and dimensions" loading="lazy"></div>
         </a>
         <div class="tile tile--ink">
           <div class="tile__text"><h3>A co-pilot that edits</h3><p>Plain words in, plan changes out.</p></div>
@@ -449,12 +462,12 @@ footer a:hover { color: var(--on-ink); }
         <a class="tile" href="https://app.alteredcarbon.in/p/local-khandelwal/presentations">
           <span class="go" aria-hidden="true">→</span>
           <div class="tile__text"><h3>Presentation sheets</h3><p>1:100 sheets. DXF, PDF, PNG and SVG.</p></div>
-          <div class="tile__shot" style="--pos: 50% 35%"><img src="assets/shots/tile-presentation.jpg" alt="A presentation sheet with a title block" loading="lazy"></div>
+          <div class="tile__shot" style="--pos: 30% 40%"><img src="assets/shots/tile-presentation.jpg" alt="A presentation sheet with a title block" loading="lazy"></div>
         </a>
         <a class="tile tile--wide" href="https://app.alteredcarbon.in/p/local-khandelwal/interiors">
           <span class="go" aria-hidden="true">→</span>
           <div class="tile__text"><h3>Interiors</h3><p>Seven moodboard directions and a furnished 3D model.</p></div>
-          <div class="tile__shot" style="--pos: 50% 30%"><img src="assets/shots/tile-interiors.jpg" alt="A moodboard beside a furnished 3D view" loading="lazy"></div>
+          <div class="tile__shot" style="--pos: 50% 50%"><img src="assets/shots/tile-interiors.jpg" alt="A moodboard beside a furnished 3D view" loading="lazy"></div>
         </a>
         <div class="tile">
           <div class="tile__text"><h3>Built for Indian studios</h3><p>NBC 2016 minimums, checked as you draw.</p></div>
@@ -471,17 +484,18 @@ footer a:hover { color: var(--on-ink); }
 
   <!-- Close: the deck's last line, two ways in -->
   <section class="close" id="start">
+    <canvas class="gridfx" aria-hidden="true"></canvas>
     <div class="wrap">
       <p class="eyebrow" style="color:var(--signal-light)">Alt C · by Altered Carbon</p>
       <h2 style="margin-top:22px">We’re here to rethink how <em>design happens.</em></h2>
       <div class="close__row">
-        <a class="btn btn--solid" href="https://app.alteredcarbon.in">Open the prototype <span class="arw">→</span></a>
-        <a class="btn" href="mailto:studio@alteredcarbon.in?subject=Alt%20C%20pilot">Pilot it in your studio</a>
+        <a class="btn btn--solid" href="https://app.alteredcarbon.in">Try it now</a>
+        <a class="btn" href="mailto:studio@alteredcarbon.in?subject=Alt%20C%20pilot%20for%20our%20studio&body=Hi%20Anushka%2C%0A%0AWe%27d%20like%20to%20try%20Alt%20C%20on%20a%20live%20project.%0A%0AStudio%3A%0ACity%3A%0ATeam%20size%3A%0AProject%20type%20%28residential%2C%20interiors%2C%20commercial%29%3A%0AWhen%20we%20could%20start%3A%0A%0AThanks%2C%0A">Pilot it in your studio</a>
       </div>
       <div class="facts">
         <div><span>Now</span><b>Working prototype on sample projects</b></div>
         <div><span>Next</span><b>Pilots with 3 to 5 studios on live work</b></div>
-        <div><span>Built by</span><b>Anushka Gupta, architect, Studio Altered Carbon</b></div>
+        <div><span>Built by</span><b>Anushka Gupta<small>Architect, Studio Altered Carbon</small></b></div>
       </div>
     </div>
   </section>
@@ -491,7 +505,7 @@ footer a:hover { color: var(--on-ink); }
   <div class="wrap">
     <span>© 2026 Altered Carbon · Made in India</span>
     <span><a href="https://app.alteredcarbon.in">Prototype</a> · <a href="mailto:studio@alteredcarbon.in">studio@alteredcarbon.in</a></span>
-    <span>Screens from the Alt C prototype. Product names and logos are trademarks of their owners.</span>
+    <span>Product names and logos are trademarks of their owners.</span>
   </div>
 </footer>
 
@@ -519,6 +533,22 @@ tabs.forEach((t, i) => {
 pick(0);
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Hero mockup: starts a little smaller and lower, settles to full size as the page scrolls
+(() => {
+  const app = document.getElementById('demo');
+  if (still || !app) return;
+  let ticking = false;
+  const set = () => {
+    ticking = false;
+    const k = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.55)));
+    const e = 1 - Math.pow(1 - k, 3);
+    app.style.transform = `translateY(${(1 - e) * 36}px) scale(${0.9 + 0.1 * e})`;
+    app.style.boxShadow = `0 ${30 + e * 30}px ${70 + e * 40}px -30px rgba(22,20,18,${0.35 + e * 0.15}), 0 12px 30px -12px rgba(22,20,18,.25)`;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true });
+  set();
+})();
 
 // Hero: replay the core moment. The kitchen's wall slides 1 m north, the areas count,
 // the note appears, then the co-pilot names the five teams. Pausable; still under reduced motion.
@@ -561,6 +591,36 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     paused = !paused;
     if (paused) { cancelAnimationFrame(raf); pausedAt = performance.now(); btn.textContent = '▶ Play'; btn.setAttribute('aria-label', 'Play the animation'); }
     else { t0 += performance.now() - pausedAt; raf = requestAnimationFrame(frame); btn.textContent = '❚❚ Pause'; btn.setAttribute('aria-label', 'Pause the animation'); }
+  });
+})();
+
+// Closing grid: the 48 px cell under the cursor inverts, with a short fading trail.
+// The layer sits over the text with mix-blend-mode: difference, so words invert with their cells.
+(() => {
+  const sec = document.getElementById('start'), cv = sec?.querySelector('.gridfx');
+  if (!cv || still || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const ctx = cv.getContext('2d'), CELL = 48, FADE = 650; // ms
+  const lit = new Map(); // "col,row" → last time the cursor was on it
+  let raf = 0, dpr = 1;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = sec.clientWidth * dpr; cv.height = sec.clientHeight * dpr; };
+  new ResizeObserver(size).observe(sec); size();
+  const draw = (now) => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const [key, t] of lit) {
+      const k = 1 - (now - t) / FADE;
+      if (k <= 0) { lit.delete(key); continue; }
+      const [c, r] = key.split(',').map(Number);
+      ctx.fillStyle = `rgba(237,234,226,${(k * k).toFixed(3)})`;
+      ctx.fillRect(c * CELL + 1, r * CELL + 1, CELL - 1, CELL - 1);
+    }
+    raf = lit.size ? requestAnimationFrame(draw) : 0;
+  };
+  sec.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const box = sec.getBoundingClientRect();
+    lit.set(`${Math.floor((e.clientX - box.left) / CELL)},${Math.floor((e.clientY - box.top) / CELL)}`, performance.now());
+    if (!raf) raf = requestAnimationFrame(draw);
   });
 })();
 
