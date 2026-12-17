@@ -183,16 +183,16 @@ main > section { position: relative; }
 .how { background: var(--ink); color: var(--on-ink); }
 .how h2 em { color: var(--signal-light); }
 .how .eyebrow { color: var(--signal-light); }
-.how__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: start; }
-.slot { min-height: 58vh; display: flex; align-items: center; }
+.how__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: center; }
+.slot { display: flex; }
 .slot .tab { width: 100%; }
 .slot .tab { opacity: .42; transition: opacity 300ms var(--ease), background 220ms var(--ease), border-color 220ms var(--ease); }
 .slot .tab[aria-selected="true"], .slot .tab:hover { opacity: 1; }
-.screen-pin { position: sticky; top: calc(50vh - 260px); }
+.screen-pin { position: relative; }
 .dots { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
 .dots i { width: 28px; height: 3px; border-radius: 2px; background: var(--ink-line); transition: background 300ms var(--ease); }
 .dots i.on { background: var(--signal-light); }
-.tabs { display: grid; gap: 8px; }
+.tabs { display: grid; gap: 10px; }
 .tab { text-align: left; padding: 22px 22px 22px 24px; border-radius: 8px; border: 1px solid transparent; display: grid; gap: 6px; transition: background 220ms var(--ease), border-color 220ms var(--ease); }
 .tab:hover { background: rgba(255,255,255,.03); border-color: var(--ink-line); }
 .tab[aria-selected="true"] { background: var(--ink-2); border-color: var(--ink-line); box-shadow: inset 3px 0 0 var(--signal-light); }
@@ -272,8 +272,7 @@ footer .wrap > span:hover { color: var(--on-ink-2); }
   .app__side { display: none; }
   .how__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .problem__foot { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .screen-pin { order: -1; top: calc(var(--nav) + 12px); z-index: 3; }
-  .slot { min-height: 46vh; }
+  .screen-pin { order: -1; margin-bottom: 24px; }
   .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 56px; }
   .node:nth-child(5)::before, .node:nth-child(5)::after { display: none; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -457,7 +456,7 @@ footer .wrap > span:hover { color: var(--on-ink-2); }
         <div class="screen" id="screen" role="tabpanel" aria-live="polite">
           <img class="is-on" src="assets/shots/step-edit.jpg" alt="The kitchen made deeper in the Alt C editor, with a note showing the living room shrank">
           <img src="assets/shots/step-ask.jpg" alt="The co-pilot's change report: the wall that moved, the rooms that changed and the teams to tell" loading="lazy">
-          <img src="assets/shots/step-draw.jpg" alt="The north elevation drawn from the plan, with windows and levels" loading="lazy">
+          <img src="assets/shots/step-draw.jpg" alt="The north elevation drawn from the plan, with windows and levels" loading="lazy" style="object-fit: contain; background: #EFEDE4; padding: 4% 3%">
         </div>
         <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
         </div>
@@ -574,11 +573,15 @@ tabs.forEach((t, i) => {
   });
 });
 pick(0);
-// Scrolling through the section switches the step whose card crosses the middle of the screen
-const slotObs = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) pick([...document.querySelectorAll('.slot')].indexOf(e.target));
-}, { rootMargin: '-45% 0px -45% 0px' });
-document.querySelectorAll('.slot').forEach((el) => slotObs.observe(el));
+// Moving the mouse anywhere across a card's band of the screen (over the screenshot too)
+// picks that card: the bands meet halfway between cards, so there is no dead gap.
+document.querySelector('.how__grid').addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const mids = tabs.map((t) => { const r = t.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
+  let i = 0;
+  for (let j = 1; j < mids.length; j++) if (e.clientY > (mids[j - 1] + mids[j]) / 2) i = j;
+  if (tabs[i].getAttribute('aria-selected') !== 'true') pick(i);
+});
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
