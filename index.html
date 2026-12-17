@@ -160,9 +160,21 @@ main > section { position: relative; }
 .node--site { background: var(--rust-text); border-color: var(--rust-text); color: var(--snow); }
 .node--site .code, .node--site .tool { color: var(--snow); }
 .node--site:hover { border-color: var(--ink); }
-.problem__foot { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--snow-3); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; }
+.problem__foot { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: start; }
+.problem__side { display: grid; gap: 40px; padding-top: 8px; }
+.board { background: var(--snow); border: 1px solid var(--snow-3); border-radius: 10px; padding: 4px 28px 16px; box-shadow: 0 30px 60px -36px rgba(22,20,18,.35); }
+.board__head { display: flex; justify-content: space-between; padding: 16px 0 12px; font: 500 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--graphite-2); border-bottom: 1px solid var(--ink); }
+.vrow { display: grid; grid-template-columns: 1fr auto 44px; gap: 20px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--snow-3); font-size: 17px; }
+.vrow:last-child { border-bottom: 0; }
+.sq { display: flex; gap: 6px; }
+.sq i { width: 20px; height: 20px; border: 1px solid var(--signal); border-radius: 3px; }
+.sq i.on { background: var(--signal); }
+.vrow b { font: 500 16px var(--font-mono); text-align: right; }
+.vrow.late { margin: 8px -16px 0; padding: 14px 16px; border-radius: 6px; background: var(--rust-text); color: var(--snow); border: 0; }
+.vrow.late .sq i { border-color: rgba(244,244,241,.85); }
+.vrow.late .sq i.on { background: var(--ink); border-color: var(--ink); }
 .chain__note { font-size: 22px; letter-spacing: -0.015em; max-width: 34ch; color: var(--ink); }
-.stat { display: flex; gap: 22px; align-items: baseline; }
+.stat { display: flex; gap: 22px; align-items: baseline; padding-top: 28px; border-top: 1px solid var(--snow-3); }
 .stat strong { font-size: 72px; font-weight: 500; letter-spacing: -0.05em; line-height: .9; color: var(--signal); }
 .stat p { font-size: 16px; color: var(--graphite); max-width: 30ch; }
 .stat small { display: block; margin-top: 8px; font: 400 11px var(--font-mono); color: var(--graphite-2); letter-spacing: .02em; }
@@ -171,7 +183,15 @@ main > section { position: relative; }
 .how { background: var(--ink); color: var(--on-ink); }
 .how h2 em { color: var(--signal-light); }
 .how .eyebrow { color: var(--signal-light); }
-.how__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: center; }
+.how__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: start; }
+.slot { min-height: 58vh; display: flex; align-items: center; }
+.slot .tab { width: 100%; }
+.slot .tab { opacity: .42; transition: opacity 300ms var(--ease), background 220ms var(--ease), border-color 220ms var(--ease); }
+.slot .tab[aria-selected="true"], .slot .tab:hover { opacity: 1; }
+.screen-pin { position: sticky; top: calc(50vh - 260px); }
+.dots { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+.dots i { width: 28px; height: 3px; border-radius: 2px; background: var(--ink-line); transition: background 300ms var(--ease); }
+.dots i.on { background: var(--signal-light); }
 .tabs { display: grid; gap: 8px; }
 .tab { text-align: left; padding: 22px 22px 22px 24px; border-radius: 8px; border: 1px solid transparent; display: grid; gap: 6px; transition: background 220ms var(--ease), border-color 220ms var(--ease); }
 .tab:hover { background: rgba(255,255,255,.03); border-color: var(--ink-line); }
@@ -250,7 +270,10 @@ footer .wrap > span:hover { color: var(--on-ink-2); }
 @media (max-width: 1100px) {
   .app__body { grid-template-columns: minmax(0, 1fr) 280px; }
   .app__side { display: none; }
-  .how__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .how__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .problem__foot { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .screen-pin { order: -1; top: calc(var(--nav) + 12px); z-index: 3; }
+  .slot { min-height: 46vh; }
   .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 56px; }
   .node:nth-child(5)::before, .node:nth-child(5)::after { display: none; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -282,7 +305,9 @@ footer .wrap > span:hover { color: var(--on-ink-2); }
   .node + .node::after { top: -9px; left: 22px; border: 4px solid transparent; border-top: 6px solid var(--rust); }
   .node .via { left: 40px; bottom: calc(100% + 10px); }
   .node:nth-child(5)::before, .node:nth-child(5)::after { display: block; }
-  .problem__foot { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .problem__foot { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .vrow { font-size: 15px; gap: 12px; }
+  .sq i { width: 14px; height: 14px; }
       .stat strong { font-size: 56px; }
   .close__row .btn { flex: 1 1 100%; }
 }
@@ -395,10 +420,21 @@ footer .wrap > span:hover { color: var(--on-ink-2); }
         <li class="node node--site"><span class="via">via phone call</span><span class="code">07 ⚠</span><b>Site</b><span class="tool">Building from v2</span></li>
       </ol>
       <div class="problem__foot">
-        <p class="chain__note">Every tool makes something. None of them share one plan, so every handoff loses part of the change.</p>
-        <div class="stat">
-          <strong>52%</strong>
-          <p>of rework worldwide comes from poor project data and miscommunication.<small>FMI &amp; PlanGrid · 599 construction leaders · 2018</small></p>
+        <div class="board" role="table" aria-label="Which version of the plan each team is using">
+          <div class="board__head" role="row"><span role="columnheader">Team</span><span role="columnheader">Plan in use</span></div>
+          <div class="vrow" role="row"><span role="cell">Architect</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b role="cell">v5</b></div>
+          <div class="vrow" role="row"><span role="cell">Interior designer</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b role="cell">v4</b></div>
+          <div class="vrow" role="row"><span role="cell">Structural engineer</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b role="cell">v3</b></div>
+          <div class="vrow" role="row"><span role="cell">Services consultant</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b role="cell">v3</b></div>
+          <div class="vrow" role="row"><span role="cell">Estimator</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b role="cell">v4</b></div>
+          <div class="vrow late" role="row"><span role="cell">Contractor, on site</span><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b role="cell">v2</b></div>
+        </div>
+        <div class="problem__side">
+          <p class="chain__note">Every tool makes something. None of them share one plan, so six teams end up on six versions of it.</p>
+          <div class="stat">
+            <strong>52%</strong>
+            <p>of rework worldwide comes from poor project data and miscommunication.<small>FMI &amp; PlanGrid · 599 construction leaders · 2018</small></p>
+          </div>
         </div>
       </div>
     </div>
@@ -413,14 +449,17 @@ footer .wrap > span:hover { color: var(--on-ink-2); }
       </div>
       <div class="how__grid">
         <div class="tabs" role="tablist" aria-label="Steps">
-          <button class="tab" role="tab" id="tab-1" aria-controls="screen" aria-selected="true" data-shot="0"><span class="no">01</span><b>Edit the plan</b><span>Rooms share real walls, so a neighbour gives up the space.</span></button>
-          <button class="tab" role="tab" id="tab-2" aria-controls="screen" aria-selected="false" data-shot="1"><span class="no">02</span><b>Ask what it affects</b><span>Walls moved, code checks, and which teams must look.</span></button>
-          <button class="tab" role="tab" id="tab-3" aria-controls="screen" aria-selected="false" data-shot="2"><span class="no">03</span><b>Every drawing follows</b><span>Sections and elevations redraw from the same plan.</span></button>
+          <div class="slot" role="presentation"><button class="tab" role="tab" id="tab-1" aria-controls="screen" aria-selected="true"><span class="no">01</span><b>Edit the plan</b><span>Rooms share real walls, so a neighbour gives up the space.</span></button></div>
+          <div class="slot" role="presentation"><button class="tab" role="tab" id="tab-2" aria-controls="screen" aria-selected="false"><span class="no">02</span><b>Ask what it affects</b><span>Walls moved, code checks, and which teams must look.</span></button></div>
+          <div class="slot" role="presentation"><button class="tab" role="tab" id="tab-3" aria-controls="screen" aria-selected="false"><span class="no">03</span><b>Every drawing follows</b><span>Sections and elevations redraw from the same plan.</span></button></div>
         </div>
+        <div class="screen-pin">
         <div class="screen" id="screen" role="tabpanel" aria-live="polite">
           <img class="is-on" src="assets/shots/step-edit.jpg" alt="The kitchen made deeper in the Alt C editor, with a note showing the living room shrank">
           <img src="assets/shots/step-ask.jpg" alt="The co-pilot's change report: the wall that moved, the rooms that changed and the teams to tell" loading="lazy">
           <img src="assets/shots/step-draw.jpg" alt="The north elevation drawn from the plan, with windows and levels" loading="lazy">
+        </div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
         </div>
       </div>
     </div>
@@ -522,16 +561,24 @@ const shots = [...document.querySelectorAll('#screen img')];
 const pick = (i, focus) => {
   tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
   shots.forEach((s, j) => s.classList.toggle('is-on', i === j));
+  dots.forEach((d, j) => d.classList.toggle('on', i === j));
   if (focus) tabs[i].focus();
 };
+const dots = [...document.querySelectorAll('.dots i')];
 tabs.forEach((t, i) => {
   t.addEventListener('click', () => pick(i));
+  t.addEventListener('mouseenter', () => pick(i));
   t.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); pick((i + 1) % tabs.length, true); }
     if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); pick((i + tabs.length - 1) % tabs.length, true); }
   });
 });
 pick(0);
+// Scrolling through the section switches the step whose card crosses the middle of the screen
+const slotObs = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) pick([...document.querySelectorAll('.slot')].indexOf(e.target));
+}, { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('.slot').forEach((el) => slotObs.observe(el));
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
