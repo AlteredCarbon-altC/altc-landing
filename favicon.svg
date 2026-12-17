@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Alt C mark: the 4×4 grid from the logo, one cell lit -->
+  <rect width="64" height="64" rx="13" fill="#2F5BFF"/>
+  <rect x="7" y="7" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="20" y="7" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="33" y="7" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="46" y="7" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="7" y="20" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="20" y="20" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="33" y="20" width="11" height="11" rx="2" fill="#FFB62E"/>
+  <rect x="46" y="20" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="7" y="33" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="20" y="33" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="33" y="33" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="46" y="33" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="7" y="46" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="20" y="46" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="33" y="46" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+  <rect x="46" y="46" width="11" height="11" rx="2" fill="#FFFFFF" fill-opacity=".28"/>
+</svg>
